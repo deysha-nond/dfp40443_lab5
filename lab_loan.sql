@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 30, 2026 at 05:13 PM
+-- Generation Time: Dec 31, 2026 at 08:07 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `schema`
+-- Database: `lab_loan`
 --
 
 -- --------------------------------------------------------
@@ -123,19 +123,19 @@ INSERT INTO `loan_items` (`loan_id`, `equipment_id`, `quantity`) VALUES
 
 CREATE TABLE `maintenance` (
   `id` int(11) NOT NULL,
-  `equipment` int(11) NOT NULL,
-  `date` date NOT NULL,
+  `equipment_id` int(11) NOT NULL,
+  `maintenance_date` date NOT NULL,
   `notes` text DEFAULT NULL,
-  `cost` decimal(10,2) DEFAULT NULL
+  `cost` decimal(8,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `maintenance`
 --
 
-INSERT INTO `maintenance` (`id`, `equipment`, `date`, `notes`, `cost`) VALUES
-(1, 1, '2026-12-30', 'Equipment inspection', 50.00),
-(2, 2, '2026-12-30', 'Equipment cleaning', 30.00);
+INSERT INTO `maintenance` (`id`, `equipment_id`, `maintenance_date`, `notes`, `cost`) VALUES
+(1, 1, '2026-12-15', 'Cable tester inspection', 25.00),
+(2, 2, '2026-12-16', 'Network switch repair', 80.00);
 
 --
 -- Indexes for dumped tables
@@ -174,7 +174,7 @@ ALTER TABLE `loan_items`
 --
 ALTER TABLE `maintenance`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `equipment` (`equipment`);
+  ADD KEY `equipment_id` (`equipment_id`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -184,7 +184,7 @@ ALTER TABLE `maintenance`
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `equipment`
@@ -225,7 +225,7 @@ ALTER TABLE `loan_items`
 -- Constraints for table `maintenance`
 --
 ALTER TABLE `maintenance`
-  ADD CONSTRAINT `maintenance_ibfk_1` FOREIGN KEY (`equipment`) REFERENCES `equipment` (`id`);
+  ADD CONSTRAINT `maintenance_ibfk_1` FOREIGN KEY (`equipment_id`) REFERENCES `equipment` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
